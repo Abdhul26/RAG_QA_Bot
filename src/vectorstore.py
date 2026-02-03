@@ -37,21 +37,3 @@ def build_faiss_index():
 
     print(f"FAISS index built with {len(metadata)} chunks")
 
-
-def search_faiss(query_vec, top_k=3):
-    # Load index + metadata
-    index = faiss.read_index(INDEX_PATH)
-    with open(META_PATH, "rb") as f:
-        metadata = pickle.load(f)
-
-    query_vec = np.array([query_vec]).astype("float32")
-    distances, indices = index.search(query_vec, top_k)
-
-    results = []
-    for i in indices[0]:
-        chunk_file = metadata[i]
-        path = os.path.join("data/chunks", chunk_file + ".txt")
-        with open(path, "r", encoding="utf-8") as f:
-            results.append(f.read())
-
-    return results

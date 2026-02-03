@@ -38,9 +38,3 @@ def generate_answer_local(query, retrieved_chunks, max_new_tokens=200):
         do_sample=False,  # deterministic output
         early_stopping=True
     )
-
-    # Decode output
-    answer = tokenizer.decode(outputs[0], skip_special_tokens=True)
-
-    # Remove the prompt from output (if it appears)
-    return answer.replace(prompt, "").strip()
